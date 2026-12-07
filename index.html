@@ -52,7 +52,7 @@
     filter:drop-shadow(0 .6cqw .5cqw rgba(40,15,5,.45));transform-origin:50% 50%}
 
   #fan{position:absolute;left:10.741%;top:47.604%;width:22.407%;height:15.365%;
-    background:url(img/fan.webp) 0 0/800% 100% no-repeat;opacity:0;transition:opacity .4s;pointer-events:none}
+    background:url(img/fan.webp) 0 0/800% 100% no-repeat;opacity:0;transition:opacity .4s;pointer-events:none;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 7%,#000 93%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 7%,#000 93%,transparent 100%);mask-composite:intersect}
   .on #fan{opacity:1;animation:fanspin .33s steps(8) infinite}
   @keyframes fanspin{to{background-position:114.2857% 0}}
 
@@ -394,11 +394,11 @@ function finishCut(){
 $('#cutSkip').onclick=()=>{ ac(); finishCut(); };
 $('#cutBack').onclick=()=>{ $('#cut').classList.remove('open'); $('#sheet').classList.add('open'); };
 
-function playGame(g){
+function playGame(g){ if(audio&&audio.state==='running') audio.suspend();
   $('#gameTitle').textContent=g.title; $('#frame').src=g.src;
   $('#game').classList.add('open'); $('#cut').classList.remove('open'); history.pushState({game:true},'','#play');
 }
-function closeGame(){ $('#game').classList.remove('open'); $('#frame').src='about:blank'; }
+function closeGame(){ $('#game').classList.remove('open'); $('#frame').src='about:blank'; if(audio&&audio.state==='suspended') audio.resume(); }
 $('#gameBack').onclick=()=>history.back();
 addEventListener('popstate',closeGame);
 
