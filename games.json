@@ -1,0 +1,26 @@
+[
+  {
+    "title": "샘플 게임",
+    "desc": "마스크팩 자르기 테스트용",
+    "src": "games/sample/index.html",
+    "color": "#f4a7b9"
+  },
+  {
+    "title": "게임 2",
+    "desc": "여기에 게임 설명",
+    "src": "games/sample/index.html",
+    "color": "#a8d8c8"
+  },
+  {
+    "title": "게임 3",
+    "desc": "여기에 게임 설명",
+    "src": "games/sample/index.html",
+    "color": "#f6d48b"
+  },
+  {
+    "title": "게임 4",
+    "desc": "여기에 게임 설명",
+    "src": "games/sample/index.html",
+    "color": "#b9b4ee"
+  }
+]
