@@ -121,6 +121,14 @@
   #bigPack.done #cutLine{opacity:0}
   #bigPack.done .body{animation:pop2 .5s ease}
   @keyframes pop2{40%{transform:scale(1.06)}}
+  /* 스크린샷 썸네일이 있는 팩 */
+  .pack.has-thumb{background:var(--img) center/cover no-repeat,var(--c);padding:0;align-items:flex-end;overflow:hidden}
+  .pack.has-thumb .seal{background:repeating-linear-gradient(90deg,rgba(0,0,0,.1) 0 .7cqw,transparent .7cqw 1.4cqw),linear-gradient(var(--c),var(--c))}
+  .pack.has-thumb .t{width:100%;padding:1.4cqw 1cqw;background:rgba(255,243,220,.93);font-size:3cqw}
+  #bigPack.has-thumb .body{background:var(--img) center/cover no-repeat,var(--c);justify-content:flex-end;gap:1.6cqw}
+  #bigPack.has-thumb .body .t,#bigPack.has-thumb .body .d{background:rgba(255,243,220,.93);padding:1.6cqw 3cqw;border-radius:2cqw;margin:0;opacity:1}
+  #bigPack.has-thumb .body .t{font-size:5.2cqw}
+  #bigPack.has-thumb .body .d{font-size:3.2cqw}
   #cut .links{display:flex;gap:6cqw;font-size:3.4cqw;opacity:.75}
 
   #game{position:fixed;inset:0;z-index:40;background:#000;display:none;flex-direction:column}
@@ -344,6 +352,7 @@ function renderPacks(){
   const box=$('#packs'); box.innerHTML='';
   GAMES.forEach((g,i)=>{
     const b=document.createElement('button'); b.className='pack'; b.style.setProperty('--c',g.color||'#f4a7b9');
+    if(g.thumb){ b.classList.add('has-thumb'); b.style.setProperty('--img',`url(${g.thumb})`); }
     b.innerHTML='<div class="seal"></div><div class="t"></div>'; b.querySelector('.t').textContent=g.title;
     b.onclick=()=>openCut(i); box.appendChild(b);
   });
@@ -357,6 +366,7 @@ let cutting=false,minX=0,maxX=0,opened=false;
 const HINT='점선을 따라 손가락으로 쓱 잘라주세요';
 function openCut(i){
   current=GAMES[i]; opened=false; big.classList.remove('done'); big.style.setProperty('--c',current.color||'#f4a7b9');
+  big.classList.toggle('has-thumb',!!current.thumb); big.style.setProperty('--img',current.thumb?`url(${current.thumb})`:'none');
   big.querySelector('.t').textContent=current.title; big.querySelector('.d').textContent=current.desc||'';
   trail.style.width=0; $('#cutHint').textContent=HINT;
   $('#sheet').classList.remove('open'); $('#cut').classList.add('open');

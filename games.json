@@ -1,15 +1,17 @@
 [
   {
-    "title": "샘플 게임",
-    "desc": "마스크팩 자르기 테스트용",
-    "src": "games/sample/index.html",
-    "color": "#f4a7b9"
+    "title": "바나나우유 먹이기",
+    "desc": "탕 속 몬스터에게 바나나우유를 먹여요",
+    "src": "games/banana-milk/index.html",
+    "color": "#f6d48b",
+    "thumb": "img/pack_banana.webp"
   },
   {
-    "title": "게임 2",
-    "desc": "여기에 게임 설명",
-    "src": "games/sample/index.html",
-    "color": "#a8d8c8"
+    "title": "뽀득뽀득 거품",
+    "desc": "세신실 몬스터 목욕탕 · 때를 밀어주세요",
+    "src": "games/bath-monsters/index.html",
+    "color": "#a8d8c8",
+    "thumb": "img/pack_monster.webp"
   },
   {
     "title": "게임 3",
