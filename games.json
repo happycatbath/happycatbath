@@ -12,17 +12,5 @@
     "src": "games/bath-monsters/index.html",
     "color": "#a8d8c8",
     "thumb": "img/pack_monster.webp"
-  },
-  {
-    "title": "게임 3",
-    "desc": "여기에 게임 설명",
-    "src": "games/sample/index.html",
-    "color": "#f6d48b"
-  },
-  {
-    "title": "게임 4",
-    "desc": "여기에 게임 설명",
-    "src": "games/sample/index.html",
-    "color": "#b9b4ee"
   }
 ]
